@@ -63,9 +63,14 @@ prepare() {
     echo "${pkgbase#linux}" > localversion.20-pkgname
 
 	echo ""
-	echo  "[PATCH 1] --Applying bore scheduler..."
+	echo  "[PATCH 1] --Applying bore patch..."
 	echo ""
 	patch -Np1 < "../${_srcbore}"
+
+	echo ""
+	echo "[PATCH 2] -- Applying core patch..."
+	echo ""
+	patch -Np1 -i "${srcdir}/corest.patch"
 
 
     echo "Setting config..."

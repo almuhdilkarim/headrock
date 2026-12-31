@@ -1,0 +1,22 @@
+# ==============================================================================
+# Headrock Linux General Patchset
+# Maintainer : Al Muhdil Karim <null@yuros.org>
+# Tested     : Linux 7.4 
+# Apply      : patch --dry-run -Np1 -i radova-glitch_np.patch
+# Notes      :
+# - Create Symbolic Name
+# ==============================================================================
+
+# [Patch 01/12] init/Makefile: append RADOVA tag to UTS_VERSION
+diff --git a/init/Makefile b/init/Makefile
+index d6f75d890..9fa3e5890 100644
+--- a/init/Makefile
++++ b/init/Makefile
+@@ -34,7 +34,7 @@ build-timestamp = $(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))
+ 
+ # Maximum length of UTS_VERSION is 64 chars
+ filechk_uts_version = \
+-	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "$(build-timestamp)" | cut -b -64); \
++	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "ROGERBAY" "$(build-timestamp)" | cut -b -64); \
+ 	echo '$(pound)'define UTS_VERSION \""$${utsver}"\"
+ 

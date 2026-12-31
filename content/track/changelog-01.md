@@ -68,10 +68,20 @@ patch -Np1 < "../${_srcbore}"
 ### parameter
 - kernel images build using with bore scheduler support
 
-### details
-- without cacche : 2h 5m  22s
-- with cacche    : 1h 29m 13s
-
-**Result: testing**
+**Result: passed**
 
  
+## [ Track 04 - TESTING ] add `ROGERBAY` as Kernel Signature, 
+
+### description 
+Create kernel with custom signature at uname -a.
+
+### procedure
+
+- add `corest.patch` to kernel build tree
+- add patch to kernel PKGBUILD
+
+### parameter
+- kernel images have ROGERBAY signature
+
+**Result: testing**
