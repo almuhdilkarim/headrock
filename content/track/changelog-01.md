@@ -36,7 +36,7 @@ expected build and compiling improvement.
 **Result: passed**
 
 
-## [ Track 03 - TESTED ] add `bore scheduler` to PKGBUILD, 
+## [ Track 03 ] add `bore scheduler` to PKGBUILD, 
 
 ### description 
 expected build and compiling improvement.
@@ -54,8 +54,6 @@ _srcbore="0001-linux7.4-rc7-bore-7.0.6.patch"
  source=(
 	"https://raw.githubusercontent.com/firelzrd/bore-scheduler/refs/heads/main/patches/stable/${_srcbore}"
   	"https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
-	"radova-glitch.patch"
-	"radova-clears.patch"
   	"config.x86_64"
 )
 ```
@@ -67,9 +65,8 @@ echo ""
 patch -Np1 < "../${_srcbore}"
 ```
 
-
 ### parameter
- - kernel images build using with bore scheduler support
+- kernel images build using with bore scheduler support
 
 ### details
 - without cacche : 2h 5m  22s
