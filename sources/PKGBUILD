@@ -39,14 +39,16 @@ source=(
 	"https://raw.githubusercontent.com/firelzrd/bore-scheduler/refs/heads/main/patches/stable/${_srcbore}"
   	"https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
   	"config.x86_64"
+   "corest.patch"
 )
 
 
 # fill sha256sums using updpkgsums
 sha256sums=(
-	'SKIP'
+	 'SKIP'
   	'SKIP'
   	'SKIP'
+   'SKIP'
 )
 
 
