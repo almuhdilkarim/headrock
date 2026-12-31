@@ -41,7 +41,7 @@ jobs:
           ls -lh /home/builder/worker/
 
           # copy to host runner directory
-          cp /home/builder/worker/linux-celeritas-*.pkg.tar.zst "${GITHUB_WORKSPACE}/"
+          cp /home/builder/worker/linux-headrock-*.pkg.tar.zst "${GITHUB_WORKSPACE}/"
 
       - name: 3. Reserve kernel artifacts
         uses: actions/upload-artifact@v5

@@ -65,6 +65,16 @@ echo ""
 patch -Np1 < "../${_srcbore}"
 ```
 
+- add patch config
+```
+#
+#--[register] BORE Subsystem
+#
+CONFIG_SCHED_BORE=y
+# end of BORE Subsystem
+```
+
+
 ### parameter
 - kernel images build using with bore scheduler support
 

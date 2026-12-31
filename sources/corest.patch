@@ -17,6 +17,6 @@ index d6f75d890..9fa3e5890 100644
  # Maximum length of UTS_VERSION is 64 chars
  filechk_uts_version = \
 -	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "$(build-timestamp)" | cut -b -64); \
-+	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "ROGERBAY" "$(build-timestamp)" | cut -b -64); \
++	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "ROZARDLAB" "$(build-timestamp)" | cut -b -64); \
  	echo '$(pound)'define UTS_VERSION \""$${utsver}"\"
  
