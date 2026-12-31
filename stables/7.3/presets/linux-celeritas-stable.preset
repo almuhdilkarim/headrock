@@ -1,0 +1,21 @@
+#------------------------------------------------------------
+# LINUX CELERITAS
+# bootram preset file for the gaming and entertaiment Linux
+#------------------------------------------------------------
+
+ALL_config="/etc/mkinitcpio.d/default.conf"
+ALL_kver="/boot/kernel/vmlinuz-linux-celeritas-stable"
+ALL_kerneldest="/boot/kernel/vmlinuz-linux-celeritas-stable"
+
+PRESETS=('default')
+#PRESETS=('default' 'fallback')
+
+#default_config="/etc/mkinitcpio.d/celeritas-primary.conf"
+#default_image="/boot/kernel/initramfs-celeritas-stable.img"
+default_uki="/boot/efi/linux/celeritas-stable.efi"
+#default_options="--splash /usr/share/systemd/bootctl/splash-arch.bmp"
+
+#fallback_config="/etc/mkinitcpio.d/celeritas-fallback.conf"
+#fallback_image="/boot/kernel/initramfs-celeritas-stable.img"
+#fallback_uki="/boot/efi/linux/celeritas-stable-fallback.efi"
+#fallback_options="-S autodetect"
