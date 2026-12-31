@@ -1,5 +1,9 @@
 # Maintainer: Al Muhdil Karim (null) <null@yuros.org>
 
+pkgname=(
+	"linux-celeritas" 
+	"linux-celeritas-headers"
+)
 pkgbase=linux-celeritas
 pkgver=7.4
 pkgrel=1
@@ -180,12 +184,6 @@ _package-linux-celeritas-headers() {
 	mkdir -p "${pkgdir}/usr/src"
 	ln -sr "${builddir}" "${pkgdir}/usr/src/${pkgbase}"
 }
-
-
-pkgname=(
-	"linux-celeritas" 
-	"linux-celeritas-headers"
-)
 
 for _p in "${pkgname[@]}"; do
 	eval "package_${_p}() {

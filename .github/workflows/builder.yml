@@ -1,0 +1,51 @@
+name: build linux celeritas
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'sources/7.4/PKGBUILD'
+      - 'sources/7.4/config.x86_64'
+      - 'sources/7.4/linux-vanila.preset'
+      - '.github/workflows/builder.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    env:
+      PKG_WORK: /home/builder/worker
+      GPG_PATH: /home/builder/gpgkey
+    steps:
+
+      - name: 1. Compiling Kernel Sources
+        run: |
+          set -euo pipefail
+          pacman -Syu --noconfirm --needed base-devel clang lld llvm bc libelf pahole tar xz zstd git
+
+          useradd -m -G wheel builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
+          chown -R builder:builder /home/builder
+
+          su - builder -c "git clone https://github.com/almuhdilkarim/celeritas/ /home/builder/tmp"
+          su - builder -c "cp -fr /home/builder/tmp/sources /home/builder/worker"
+          su - builder -c "rm -fr /home/builder/tmp"
+
+          su - builder -c "cd /home/builder/worker && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed"
+          ls -lh /home/builder/worker/
+
+          # copy to host runner directory
+          cp /home/builder/worker/linux-celeritas-*.pkg.tar.zst "${GITHUB_WORKSPACE}/"
+
+      - name: 3. Reserve kernel artifacts
+        uses: actions/upload-artifact@v5
+        with:
+          name: linux-celeritas
+          if-no-files-found: error
+          path: linux-celeritas-*.pkg.tar.zst
