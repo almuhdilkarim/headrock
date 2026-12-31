@@ -1,2 +1,2 @@
-# tankers
-Linux kernel for gamin and multimedia
+# Celeritas
+Linux kernel for entertaiment, gaming and multimedia.
