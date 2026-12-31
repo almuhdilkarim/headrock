@@ -1,4 +1,4 @@
-name: build linux celeritas
+name: build headrock linux
 
 on:
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
           echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
           chown -R builder:builder /home/builder
 
-          su - builder -c "git clone https://github.com/almuhdilkarim/celeritas/ /home/builder/tmp"
+          su - builder -c "git clone https://github.com/almuhdilkarim/headrock/ /home/builder/tmp"
           su - builder -c "cp -fr /home/builder/tmp/sources /home/builder/worker"
           su - builder -c "rm -fr /home/builder/tmp"
 
@@ -46,6 +46,6 @@ jobs:
       - name: 3. Reserve kernel artifacts
         uses: actions/upload-artifact@v5
         with:
-          name: linux-celeritas
+          name: linux-headrock
           if-no-files-found: error
-          path: linux-celeritas-*.pkg.tar.zst
+          path: linux-headrock-*.pkg.tar.zst

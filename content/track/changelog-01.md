@@ -4,10 +4,10 @@
 Testing build with current PKBUILD and Actions
 
 ### procedure
- - Create PKGBUILD for linux celeritas
- - Create Actions for linux celeritas
- - Create config.x86_64 for linux celeritas
- - Create config.preset for linux celeritas
+ - Create PKGBUILD for linux headrock
+ - Create Actions for linux headrock
+ - Create config.x86_64 for linux headrock
+ - Create config.preset for linux headrock
  - Testing actions build
 
 ### parameter

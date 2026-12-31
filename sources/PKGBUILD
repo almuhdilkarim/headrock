@@ -1,13 +1,13 @@
 # Maintainer: Al Muhdil Karim (null) <null@yuros.org>
 
 pkgname=(
-	"linux-celeritas" 
-	"linux-celeritas-headers"
+	"linux-headrock" 
+	"linux-headrock-headers"
 )
-pkgbase=linux-celeritas
+pkgbase=linux-headrock
 pkgver=7.4
 pkgrel=1
-pkgdesc='Linux celeritas optimize for gaming and entertaiment'
+pkgdesc='Linux headrock optimize for gaming and entertaiment'
 arch=('x86_64')
 url='https://www.kernel.org/'
 license=('GPL-2.0-only')
@@ -84,7 +84,7 @@ build() {
 }
 
 
-_package-linux-celeritas() {
+_package-linux-headrock() {
 
 	pkgdesc="The ${pkgbase} kernel and modules"
 	depends=(
@@ -128,7 +128,7 @@ _package-linux-celeritas() {
 }
 
 
-_package-linux-celeritas-headers() {
+_package-linux-headrock-headers() {
 
 	pkgdesc="Headers and scripts for building modules for the ${pkgbase} kernel"
 	
