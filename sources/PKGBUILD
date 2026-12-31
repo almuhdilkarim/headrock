@@ -88,12 +88,12 @@ _package-linux-celeritas() {
 
 	pkgdesc="The ${pkgbase} kernel and modules"
 	depends=(
-		'coreutils' 
 		'kmod' 
-		'scx-scheds'
-		'initramfs'
+		'initramfs' 
+		'coreutils' 
 	)
 	optdepends=(
+		'scx-scheds: to use sched-ext schedulers'
 		'linux-firmware: firmware images needed for some devices'
 		'wireless-regdb: to set the correct wireless channels of your country'
 	)
