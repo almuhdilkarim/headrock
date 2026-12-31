@@ -33,17 +33,20 @@ makedepends=(
 options=('!strip' '!debug')
 
 _srcname="linux-${pkgver}"
+_srcbore="0001-linux7.4-rc7-bore-7.0.6.patch"
 
 source=(
-  "https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
-  "config.x86_64"
+	"https://raw.githubusercontent.com/firelzrd/bore-scheduler/refs/heads/main/patches/stable/${_srcbore}"
+  	"https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
+  	"config.x86_64"
 )
 
 
 # fill sha256sums using updpkgsums
 sha256sums=(
-  'SKIP'
-  'SKIP'
+	'SKIP'
+  	'SKIP'
+  	'SKIP'
 )
 
 
@@ -58,6 +61,12 @@ prepare() {
     echo "Setting version..."
     echo "-${pkgrel}" > localversion.10-pkgrel
     echo "${pkgbase#linux}" > localversion.20-pkgname
+
+	echo ""
+	echo  "[PATCH 1] --Applying bore scheduler..."
+	echo ""
+	patch -Np1 < "../${_srcbore}"
+
 
     echo "Setting config..."
     cp ../config.x86_64 .config
