@@ -1,7 +1,7 @@
 #------------------------------------------------------------
-# LINUX CELERITAS STABLE
-# bootram preset file for the gaming and entertaiment
-# build from linux stable branch with gaming patch
+# LINUX CELERITAS 
+# bootram linux preset file for the gaming and entertaiment
+# Al Muhdil Karim (null) <null@yuros.org>
 #------------------------------------------------------------
 
 ALL_config="/etc/mkinitcpio.d/default.conf"
