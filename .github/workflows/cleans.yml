@@ -3,7 +3,7 @@ name: cleaning actions
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * 0,3,5'
+    - cron: '0 2 * * 5'
 
 permissions:
   actions: write
