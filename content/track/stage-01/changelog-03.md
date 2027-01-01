@@ -36,6 +36,12 @@ CONFIG_SCHED_BORE=y
 # end of BORE Subsystem
 ```
 
+### verifying
+
+```
+sysctl kernel.sched_bore
+```
+expected value is `0` or `1`
 
 ### parameter
 - kernel images build using with bore scheduler support
