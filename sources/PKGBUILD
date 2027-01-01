@@ -39,16 +39,20 @@ source=(
 	"https://raw.githubusercontent.com/firelzrd/bore-scheduler/refs/heads/main/patches/stable/${_srcbore}"
   	"https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
   	"config.x86_64"
-   "corest.patch"
+	"corest.patch"
+	"gamers.conf"
+	"preset.conf"
 )
 
 
 # fill sha256sums using updpkgsums
 sha256sums=(
-	 'SKIP'
+	'SKIP'
   	'SKIP'
   	'SKIP'
-   'SKIP'
+    'SKIP'
+	'SKIP'
+	'SKIP'
 )
 
 
@@ -123,6 +127,12 @@ _package-linux-headrock() {
 	_kernver="$(<version)"
 	
 	local modulesdir="${pkgdir}/usr/lib/modules/${_kernver}"
+
+	echo "Installing presets..."
+	install -Dm644 "$srcdir/preset.conf" "$pkgdir/etc/mkinitcpio.d/linux-headrock.preset"
+
+	echo "Installing gamemode..."
+	install -Dm644 "$srcdir/gamers.conf" "$pkgdir/usr/lib/sysctl.d/99-gamers.conf"
 
 	echo "Installing boot image..."
 	install -Dm644 "$(make -s image_name)" "${modulesdir}/vmlinuz"

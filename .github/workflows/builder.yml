@@ -7,8 +7,9 @@ on:
       - main
     paths:
       - 'sources/PKGBUILD'
+      - 'sources/preset.conf'
+      - 'sources/gamers.conf'
       - 'sources/config.x86_64'
-      - 'sources/config.preset'
       - '.github/workflows/builder.yml'
 
 permissions:
