@@ -1,4 +1,4 @@
-name: build headrock linux
+name: headrock builder
 
 on:
   workflow_dispatch:
